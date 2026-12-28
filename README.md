@@ -37,16 +37,18 @@ The update request body is:
 {
   "title": "Updated title",
   "description": "Updated description",
-  "status": "OPEN",
+  "status": "APPROVED",
   "expectedVersion": 2
 }
 ```
 
+`status` is `PENDING`, `APPROVED` or `REJECTED`, the same as the backend.
+
 The frontend treats HTTP 409 as a stale-version conflict. The backend must persist conflict details and reject stale updates; frontend code cannot replace that backend guarantee.
 
-## Important integration check
+## Accounts
 
-The frontend cannot infer an unseen backend DTO. Before final submission, compare the registration fields, record fields, and response JSON with your actual Spring Boot DTOs/controllers. If your backend uses a different property name (for example `name` instead of `title`, or `id` instead of `_id`), update `src/utils/recordUtils.js` and the service payload in `src/services/recordService.js`. The login response fields above are based on the `AuthResponse` discussed for this project.
+Login uses the email and password. Registration needs a username, an email and a password of at least 8 characters.
 
 The public registration form creates a `USER` only. Do not allow a public user to choose `ADMIN`; create/administer admin accounts through a trusted backend process.
 
@@ -89,20 +91,10 @@ npm run lint
 
 `npm run build` verifies the production bundle. `npm test` runs the included unit tests. End-to-end API behaviour still needs to be checked against the running Spring Boot backend and database.
 
-## Suggested meaningful Git commits
+## Live app
 
-Run these from this frontend folder:
+- Frontend: https://conflict-management-frontend.vercel.app/
+- Backend: https://conflict-management-systems.onrender.com
+- Backend code: https://github.com/poojasvraj/conflict-management-system
 
-```bash
-git init
-git add .
-git commit -m "chore: initialize React frontend with Vite"
-git add src/services src/context
-git commit -m "feat: add JWT authentication and API client"
-git add src/pages src/components
-git commit -m "feat: implement record management and admin views"
-git add src/test README.md
-git commit -m "test: add conflict handling tests and setup documentation"
-```
-
-If this frontend belongs in an existing Git repository, do not run `git init`; use that repository's existing history. Commit history should reflect work actually performed—do not create misleading or backdated commits.
+On Vercel, set `VITE_API_BASE_URL` to the backend URL. On Render, set `ALLOWED_ORIGIN` to the frontend URL. The free Render server sleeps when idle, so the first request can take a minute or more.
