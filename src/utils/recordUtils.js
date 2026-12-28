@@ -1,3 +1,6 @@
+// Same values as the RecordStatus enum in the backend
+export const RECORD_STATUSES = ["PENDING", "APPROVED", "REJECTED"];
+
 export function unwrapList(payload) {
   if (Array.isArray(payload)) return payload;
   if (Array.isArray(payload?.content)) return payload.content;
@@ -16,7 +19,7 @@ export function normalizeRecord(record = {}) {
     id: getRecordId(record),
     title: record.title ?? record.name ?? "Untitled record",
     description: record.description ?? "",
-    status: record.status ?? "OPEN",
+    status: record.status ?? "PENDING",
     version: Number(record.version ?? record.currentVersion ?? 0),
   };
 }

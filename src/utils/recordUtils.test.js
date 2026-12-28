@@ -12,7 +12,7 @@ describe("record utilities", () => {
 
   it("normalizes backend record identifiers and version", () => {
     expect(normalizeRecord({ _id: "r2", name: "Example", currentVersion: "4" })).toMatchObject({
-      id: "r2", title: "Example", version: 4, status: "OPEN",
+      id: "r2", title: "Example", version: 4, status: "PENDING",
     });
     expect(getRecordId({ recordId: "r3" })).toBe("r3");
   });

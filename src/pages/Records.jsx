@@ -13,20 +13,12 @@ export default function Records() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function load() {
-    setLoading(true);
-    setError("");
-    try {
-      const response = await getRecords();
-      setRecords(unwrapList(response.data).map(normalizeRecord));
-    } catch (err) {
-      setError(getApiErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    getRecords()
+      .then((response) => setRecords(unwrapList(response.data).map(normalizeRecord)))
+      .catch((err) => setError(getApiErrorMessage(err)))
+      .finally(() => setLoading(false));
+  }, []);
 
   async function remove(record) {
     if (!window.confirm(`Delete "${record.title}"? This cannot be undone.`)) return;

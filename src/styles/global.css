@@ -42,8 +42,8 @@ h2{font-size:19px;margin:0 0 10px}
 .record-card p{color:#6d7789;font-size:13px;line-height:1.6;flex:1;margin:0 0 20px;overflow-wrap:anywhere}
 .record-card-top{display:flex;justify-content:space-between;align-items:center}
 .status{font-size:10px;font-weight:700;letter-spacing:.6px;border-radius:20px;padding:5px 9px;background:#e9f7ef;color:#217448}
-.status-in_progress{background:#fff4dc;color:#96620b}
-.status-closed{background:#edf0f5;color:#606b7b}
+.status-pending{background:#fff4dc;color:#96620b}
+.status-rejected{background:#fdecec;color:#a8322f}
 .version,.field-note{font-size:11px;color:#8791a3}
 .record-actions{display:flex;gap:8px;flex-wrap:wrap}
 .empty-state{background:white;border:1px dashed #cbd3e1;border-radius:14px;text-align:center;padding:55px 20px}
