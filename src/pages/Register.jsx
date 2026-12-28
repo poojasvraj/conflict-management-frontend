@@ -42,11 +42,11 @@ export default function Register() {
         <Alert>{error}</Alert>
         <Alert type="success">{message}</Alert>
         <label htmlFor="username">Username</label>
-        <input id="username" name="username" autoComplete="username" value={form.username} onChange={change} required minLength={3} />
+        <input id="username" name="username" autoComplete="username" value={form.username} onChange={change} required minLength={3} maxLength={60} />
         <label htmlFor="email">Email</label>
         <input id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={change} required />
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" autoComplete="new-password" value={form.password} onChange={change} required minLength={6} />
+        <input id="password" name="password" type="password" autoComplete="new-password" value={form.password} onChange={change} required minLength={8} maxLength={100} />
         <button className="button button-primary button-full" disabled={busy}>{busy ? "Creating account…" : "Register"}</button>
         <p className="auth-switch">Already registered? <Link to="/login">Sign in</Link></p>
       </form>

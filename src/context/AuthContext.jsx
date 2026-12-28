@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
     if (!data.token) throw new Error("The login response did not contain a JWT token.");
     const tokenType = data.tokenType || "Bearer";
     const nextUser = {
-      username: data.username || credentials.username || credentials.email || "User",
+      username: data.username || credentials.email,
       role: String(data.role || "USER").replace(/^ROLE_/, "").toUpperCase(),
     };
     localStorage.setItem("crdus_token", data.token);

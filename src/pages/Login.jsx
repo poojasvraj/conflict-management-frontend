@@ -8,7 +8,7 @@ export default function Login() {
   const { user, signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [form, setForm] = useState({ username: "", password: "" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -41,8 +41,8 @@ export default function Login() {
         <h1>Welcome back</h1>
         <p className="muted">Sign in to access shared records and updates.</p>
         <Alert>{error}</Alert>
-        <label htmlFor="username">Username</label>
-        <input id="username" name="username" autoComplete="username" value={form.username} onChange={change} required />
+        <label htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={change} required />
         <label htmlFor="password">Password</label>
         <input id="password" name="password" type="password" autoComplete="current-password" value={form.password} onChange={change} required />
         <button className="button button-primary button-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
